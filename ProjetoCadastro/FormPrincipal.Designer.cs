@@ -54,7 +54,7 @@
             // alunoToolStripMenuItem
             // 
             alunoToolStripMenuItem.Name = "alunoToolStripMenuItem";
-            alunoToolStripMenuItem.Size = new Size(180, 22);
+            alunoToolStripMenuItem.Size = new Size(106, 22);
             alunoToolStripMenuItem.Text = "Aluno";
             alunoToolStripMenuItem.Click += alunoToolStripMenuItem_Click;
             // 
@@ -73,6 +73,7 @@
             Text = "IFSP - Sistema de Gerenciamento Acadêmico";
             WindowState = FormWindowState.Maximized;
             FormClosing += FormPrincipal_FormClosing;
+            Load += FormPrincipal_Load;
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
             ResumeLayout(false);
