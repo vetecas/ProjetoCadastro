@@ -93,7 +93,6 @@
             tabPageCadastro.TabIndex = 0;
             tabPageCadastro.Text = "Cadastro";
             tabPageCadastro.UseVisualStyleBackColor = true;
-            tabPageCadastro.Click += tabPageCadastro_Click;
             // 
             // btnSalvar
             // 
@@ -135,7 +134,6 @@
             btnCancelar.Type = ReaLTaiizor.Controls.MaterialButton.MaterialButtonType.Contained;
             btnCancelar.UseAccentColor = false;
             btnCancelar.UseVisualStyleBackColor = true;
-            btnCancelar.Click += btnCancelar_Click;
             // 
             // txtSenha
             // 
@@ -360,7 +358,6 @@
             txtEndereco.TextAlign = HorizontalAlignment.Left;
             txtEndereco.TrailingIcon = null;
             txtEndereco.UseSystemPasswordChar = false;
-            txtEndereco.Click += txtEndereco_Click;
             // 
             // txtNome
             // 
@@ -392,7 +389,6 @@
             txtNome.TextAlign = HorizontalAlignment.Left;
             txtNome.TrailingIcon = null;
             txtNome.UseSystemPasswordChar = false;
-            txtNome.Click += materialTextBoxEdit1_Click;
             // 
             // txtMatricula
             // 
@@ -424,7 +420,6 @@
             txtMatricula.TextAlign = HorizontalAlignment.Left;
             txtMatricula.TrailingIcon = null;
             txtMatricula.UseSystemPasswordChar = false;
-            txtMatricula.Click += txtMatricula_Click;
             // 
             // tabPageConsulta
             // 
@@ -512,6 +507,7 @@
             livAlunos.UseCompatibleStateImageBehavior = false;
             livAlunos.View = View.Details;
             livAlunos.Enter += livAlunos_Enter;
+            livAlunos.MouseDoubleClick += livAlunos_MouseDoubleClick;
             // 
             // imageList1
             // 

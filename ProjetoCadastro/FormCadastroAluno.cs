@@ -4,7 +4,7 @@ namespace ProjetoCadastro
 {
     public partial class FormCadastroAluno : MaterialForm
     {
-        
+
         #region Variáveis
         string alunosFileName = "alunos.txt";
         bool isAlteracao = false;
@@ -22,32 +22,6 @@ namespace ProjetoCadastro
         #endregion
 
         #region Evento de Form
-
-        private void tabPageCadastro_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void txtMatricula_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void materialTextBoxEdit1_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void txtEndereco_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btnCancelar_Click(object sender, EventArgs e)
-        {
-
-        }
-
         private void btnEditar_Click(object sender, EventArgs e)
         {
             Editar();
@@ -66,6 +40,12 @@ namespace ProjetoCadastro
         {
             CarregaListView();
         }
+
+        private void livAlunos_MouseDoubleClick(object sender, MouseEventArgs e)
+        {
+            Editar();
+        }
+
         #endregion
 
         #region Métodos
@@ -108,7 +88,9 @@ namespace ProjetoCadastro
             }
             else
             {
-
+                var alunos = File.ReadAllLines(alunosFileName);
+                alunos[indexSelecionado] = recordLine;
+                File.WriteAllLines(alunosFileName, alunos);
             }
 
         }
@@ -117,6 +99,8 @@ namespace ProjetoCadastro
         {
             Cursor.Current = Cursors.WaitCursor;
             livAlunos.View = View.Details;
+            livAlunos.FullRowSelect = true;
+            livAlunos.Items.Clear();
             livAlunos.Columns.Clear();
             livAlunos.Columns.Add("Prontúario");
             livAlunos.Columns.Add("Dt.Nasc.");
@@ -168,6 +152,7 @@ namespace ProjetoCadastro
         #endregion
 
 
-        
+
+
     }
 }
