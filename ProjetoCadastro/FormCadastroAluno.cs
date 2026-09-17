@@ -4,10 +4,12 @@ namespace ProjetoCadastro
 {
     public partial class FormCadastroAluno : MaterialForm
     {
+        
+        #region Variáveis
         string alunosFileName = "alunos.txt";
         bool isAlteracao = false;
+        int indexSelecionado = 0;
 
-        #region Variáveis
         #endregion
 
         #region Construtor
@@ -46,6 +48,11 @@ namespace ProjetoCadastro
 
         }
 
+        private void btnEditar_Click(object sender, EventArgs e)
+        {
+            Editar();
+        }
+
         private void btnSalvar_Click(object sender, EventArgs e)
         {
             if (ValidarFormulario()) // método de validação
@@ -53,6 +60,11 @@ namespace ProjetoCadastro
                 Salvar();//método para salvar em arq. txt
                 TabControlCadastro.SelectedIndex = 1; //muda pra segunda página
             }
+        }
+
+        private void livAlunos_Enter(object sender, EventArgs e)
+        {
+            CarregaListView();
         }
         #endregion
 
@@ -98,12 +110,13 @@ namespace ProjetoCadastro
             {
 
             }
-                               
+
         }
 
         private void CarregaListView()
         {
             Cursor.Current = Cursors.WaitCursor;
+            livAlunos.View = View.Details;
             livAlunos.Columns.Clear();
             livAlunos.Columns.Add("Prontúario");
             livAlunos.Columns.Add("Dt.Nasc.");
@@ -111,16 +124,50 @@ namespace ProjetoCadastro
             livAlunos.Columns.Add("Endereço");
             livAlunos.Columns.Add("Bairro");
             livAlunos.Columns.Add("Cidade");
-            
+
             var alunos = File.ReadAllLines(alunosFileName);
-            foreach ( var line in alunos ) {
+            foreach (var line in alunos)
+            {
                 var campos = line.Split(';');
                 livAlunos.Items.Add(new ListViewItem(campos));
 
-            };
+            }
+            ;
             livAlunos.AutoResizeColumns(ColumnHeaderAutoResizeStyle.ColumnContent);
             Cursor.Current = Cursors.Default;
         }
+
+        private void Editar()
+        {
+            if (livAlunos.SelectedIndices.Count > 0)
+            {
+                indexSelecionado = livAlunos.SelectedItems[0].Index;
+                isAlteracao = true;
+                var item = livAlunos.SelectedItems[0];
+                txtMatricula.Text = item.SubItems[0].Text;
+                txtData.Text = item.SubItems[1].Text;
+                txtNome.Text = item.SubItems[2].Text;
+                txtEndereco.Text = item.SubItems[3].Text;
+                txtBairro.Text = item.SubItems[4].Text;
+                txtCidade.Text = item.SubItems[5].Text;
+                cboEstado.Text = item.SubItems[6].Text;
+                txtSenha.Text = item.SubItems[7].Text;
+                TabControlCadastro.SelectedIndex = 0;
+                txtMatricula.Focus();
+
+
+            }
+            else
+            {
+                MessageBox.Show("Selecione algum aluno!", "Atenção!",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+
+
+        }
         #endregion
+
+
+        
     }
 }

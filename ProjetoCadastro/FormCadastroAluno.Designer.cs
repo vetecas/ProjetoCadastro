@@ -500,6 +500,7 @@
             btnEditar.Type = ReaLTaiizor.Controls.MaterialButton.MaterialButtonType.Contained;
             btnEditar.UseAccentColor = false;
             btnEditar.UseVisualStyleBackColor = true;
+            btnEditar.Click += btnEditar_Click;
             // 
             // livAlunos
             // 
@@ -509,6 +510,8 @@
             livAlunos.Size = new Size(382, 369);
             livAlunos.TabIndex = 0;
             livAlunos.UseCompatibleStateImageBehavior = false;
+            livAlunos.View = View.Details;
+            livAlunos.Enter += livAlunos_Enter;
             // 
             // imageList1
             // 
