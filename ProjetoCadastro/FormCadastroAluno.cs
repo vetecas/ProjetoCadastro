@@ -108,6 +108,7 @@ namespace ProjetoCadastro
             livAlunos.Columns.Add("Endereço");
             livAlunos.Columns.Add("Bairro");
             livAlunos.Columns.Add("Cidade");
+            livAlunos.Columns.Add("Estado");
 
             var alunos = File.ReadAllLines(alunosFileName);
             foreach (var line in alunos)
@@ -116,7 +117,6 @@ namespace ProjetoCadastro
                 livAlunos.Items.Add(new ListViewItem(campos));
 
             }
-            ;
             livAlunos.AutoResizeColumns(ColumnHeaderAutoResizeStyle.ColumnContent);
             Cursor.Current = Cursors.Default;
         }
