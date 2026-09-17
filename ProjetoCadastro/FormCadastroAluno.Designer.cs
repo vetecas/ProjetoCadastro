@@ -69,7 +69,7 @@
             TabControlCadastro.Multiline = true;
             TabControlCadastro.Name = "TabControlCadastro";
             TabControlCadastro.SelectedIndex = 0;
-            TabControlCadastro.Size = new Size(396, 459);
+            TabControlCadastro.Size = new Size(433, 459);
             TabControlCadastro.TabIndex = 0;
             // 
             // tabPageCadastro
@@ -89,7 +89,7 @@
             tabPageCadastro.Location = new Point(4, 29);
             tabPageCadastro.Name = "tabPageCadastro";
             tabPageCadastro.Padding = new Padding(3);
-            tabPageCadastro.Size = new Size(388, 426);
+            tabPageCadastro.Size = new Size(425, 426);
             tabPageCadastro.TabIndex = 0;
             tabPageCadastro.Text = "Cadastro";
             tabPageCadastro.UseVisualStyleBackColor = true;
@@ -134,6 +134,7 @@
             btnCancelar.Type = ReaLTaiizor.Controls.MaterialButton.MaterialButtonType.Contained;
             btnCancelar.UseAccentColor = false;
             btnCancelar.UseVisualStyleBackColor = true;
+            btnCancelar.Click += btnCancelar_Click;
             // 
             // txtSenha
             // 
@@ -431,7 +432,7 @@
             tabPageConsulta.Location = new Point(4, 29);
             tabPageConsulta.Name = "tabPageConsulta";
             tabPageConsulta.Padding = new Padding(3);
-            tabPageConsulta.Size = new Size(388, 426);
+            tabPageConsulta.Size = new Size(425, 426);
             tabPageConsulta.TabIndex = 1;
             tabPageConsulta.Text = "Consulta";
             tabPageConsulta.UseVisualStyleBackColor = true;
@@ -455,6 +456,7 @@
             btnExcluir.Type = ReaLTaiizor.Controls.MaterialButton.MaterialButtonType.Contained;
             btnExcluir.UseAccentColor = false;
             btnExcluir.UseVisualStyleBackColor = true;
+            btnExcluir.Click += btnExcluir_Click;
             // 
             // btnNovo
             // 
@@ -475,6 +477,7 @@
             btnNovo.Type = ReaLTaiizor.Controls.MaterialButton.MaterialButtonType.Contained;
             btnNovo.UseAccentColor = false;
             btnNovo.UseVisualStyleBackColor = true;
+            btnNovo.Click += btnNovo_Click;
             // 
             // btnEditar
             // 
@@ -502,7 +505,7 @@
             livAlunos.Dock = DockStyle.Top;
             livAlunos.Location = new Point(3, 3);
             livAlunos.Name = "livAlunos";
-            livAlunos.Size = new Size(382, 369);
+            livAlunos.Size = new Size(419, 369);
             livAlunos.TabIndex = 0;
             livAlunos.UseCompatibleStateImageBehavior = false;
             livAlunos.View = View.Details;
@@ -521,7 +524,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(402, 526);
+            ClientSize = new Size(439, 526);
             Controls.Add(TabControlCadastro);
             DrawerTabControl = TabControlCadastro;
             Name = "FormCadastroAluno";

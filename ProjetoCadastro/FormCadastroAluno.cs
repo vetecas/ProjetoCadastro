@@ -1,4 +1,6 @@
-﻿using ReaLTaiizor.Forms;
+﻿using ReaLTaiizor.Child.Material;
+using ReaLTaiizor.Controls;
+using ReaLTaiizor.Forms;
 
 namespace ProjetoCadastro
 {
@@ -44,6 +46,41 @@ namespace ProjetoCadastro
         private void livAlunos_MouseDoubleClick(object sender, MouseEventArgs e)
         {
             Editar();
+        }
+
+        private void btnCancelar_Click(object sender, EventArgs e)
+        {
+            var resposta = MessageBox.Show("Atenção: Informações não salvas serão perdidas. \nDeseja Canselar?", "Pergunta", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
+            if (resposta)
+            {
+                LimpaCampos();
+                TabControlCadastro.SelectedIndex = 1;
+            }
+        }
+
+        private void btnNovo_Click(object sender, EventArgs e)
+        {
+            LimpaCampos();
+            TabControlCadastro.SelectedIndex = 0;
+
+        }
+
+        private void btnExcluir_Click(object sender, EventArgs e)
+        {
+            if (livAlunos.SelectedIndices.Count > 0)
+            {
+                var resposta = MessageBox.Show("Deseja realmente excluir o aluno selecionado?", "Pergunta", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
+                if (resposta)
+                {
+                    indexSelecionado = livAlunos.SelectedItems[0].Index;
+                    Excluir();
+                    CarregaListView();
+                }
+            }
+            else
+            {
+                MessageBox.Show("Selecione algum aluno!", "Atenção!", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
 
         #endregion
@@ -117,7 +154,7 @@ namespace ProjetoCadastro
                 livAlunos.Items.Add(new ListViewItem(campos));
 
             }
-            livAlunos.AutoResizeColumns(ColumnHeaderAutoResizeStyle.ColumnContent);
+            livAlunos.AutoResizeColumns(ColumnHeaderAutoResizeStyle.HeaderSize);
             Cursor.Current = Cursors.Default;
         }
 
@@ -149,10 +186,23 @@ namespace ProjetoCadastro
 
 
         }
+
+        private void LimpaCampos()
+        {
+            isAlteracao = false;
+            foreach (var control in tabPageCadastro.Controls)
+            {
+                if (control is MaterialTextBoxEdit) ((MaterialTextBoxEdit)control).Clear();
+                if (control is MaterialMaskedTextBox) ((MaterialMaskedTextBox)control).Clear();
+            }
+        }
+
+        private void Excluir()
+        {
+            var alunos = File.ReadAllLines(alunosFileName).ToList();
+            alunos.RemoveAt(indexSelecionado);
+            File.WriteAllLines(alunosFileName, alunos);
+        }
         #endregion
-
-
-
-
     }
 }
