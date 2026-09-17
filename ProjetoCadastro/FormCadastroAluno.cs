@@ -6,10 +6,19 @@ namespace ProjetoCadastro
     {
         string alunosFileName = "alunos.txt";
         bool isAlteracao = false;
+
+        #region Variáveis
+        #endregion
+
+        #region Construtor
+
         public FormCadastroAluno()
         {
             InitializeComponent();
         }
+
+        #endregion
+
         #region Evento de Form
 
         private void tabPageCadastro_Click(object sender, EventArgs e)
@@ -92,6 +101,26 @@ namespace ProjetoCadastro
                                
         }
 
+        private void CarregaListView()
+        {
+            Cursor.Current = Cursors.WaitCursor;
+            livAlunos.Columns.Clear();
+            livAlunos.Columns.Add("Prontúario");
+            livAlunos.Columns.Add("Dt.Nasc.");
+            livAlunos.Columns.Add("Nome");
+            livAlunos.Columns.Add("Endereço");
+            livAlunos.Columns.Add("Bairro");
+            livAlunos.Columns.Add("Cidade");
+            
+            var alunos = File.ReadAllLines(alunosFileName);
+            foreach ( var line in alunos ) {
+                var campos = line.Split(';');
+                livAlunos.Items.Add(new ListViewItem(campos));
+
+            };
+            livAlunos.AutoResizeColumns(ColumnHeaderAutoResizeStyle.ColumnContent);
+            Cursor.Current = Cursors.Default;
+        }
         #endregion
     }
 }
